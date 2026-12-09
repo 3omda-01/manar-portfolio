@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Manar Mefteh – Terminal Portfolio</title>
+<meta name="claude:search" content="An interactive terminal-style portfolio for Manar Mefteh, a second-year nursing student. Visitors type commands such as whoami, education, skills, roles, contact and links. Dark terminal look with a pink color palette, similar to a neofetch screen.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg:#170E14; --text:#F6CFE0; --pink:#FF79B0; --rose:#F78FB3; --green:#FFB3D1;
+  --yellow:#FFC2A8; --purple:#D9A0F0; --red:#FF5C8A; --cyan:#FFD6EA; --dim:#7A5266; --tagbg:#2A1822; --tagbr:#5A3348;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg)}
+.wrap{display:flex;justify-content:center;align-items:center;min-height:100vh;padding:16px}
+.term{font-family:'JetBrains Mono','Fira Code','Cascadia Code',monospace;background:var(--bg);color:var(--text);border-radius:10px;overflow:hidden;width:100%;max-width:900px;min-height:540px;border:1px solid var(--tagbr)}
+.body{padding:16px 20px;min-height:480px;cursor:text}
+.neo{display:flex;gap:20px;margin-bottom:14px;align-items:flex-start}
+.arch-logo{color:var(--pink);font-size:11px;line-height:1.15;white-space:pre;flex-shrink:0;margin-top:2px}
+.info-block{flex:1;font-size:12.5px;line-height:1.65}
+.info-row{display:flex}
+.info-row .u{color:var(--green)} .info-row .at{color:var(--purple)} .info-row .h{color:var(--pink)}
+.ikey{color:var(--pink);font-weight:700;min-width:110px}
+.sep{color:var(--dim);margin:4px 0}
+.colors{display:flex;gap:3px;margin-top:6px}
+.swatch{width:14px;height:14px;border-radius:2px}
+.line{display:flex;align-items:center;margin-bottom:2px;flex-wrap:wrap}
+.prompt .u{color:var(--green)} .prompt .at{color:var(--purple)} .prompt .h{color:var(--pink)} .prompt .dir{color:var(--green)}
+.cmd{color:var(--text);margin-left:6px}
+.out{color:var(--text);font-size:12.5px;line-height:1.6;padding-left:4px}
+.green{color:var(--green)} .blue{color:var(--pink)} .yellow{color:var(--yellow)} .purple{color:var(--purple)} .red{color:var(--red)} .cyan{color:var(--cyan)} .dim{color:var(--dim)}
+.shdr{color:var(--pink);font-weight:700;font-size:12.5px;margin:8px 0 3px}
+.tag{display:inline-block;background:var(--tagbg);border:1px solid var(--tagbr);border-radius:3px;padding:1px 6px;font-size:11px;margin:2px 2px 2px 0;color:var(--green)}
+.tag.b{color:var(--pink);border-color:#6B2F4C} .tag.p{color:var(--purple);border-color:#5A3470} .tag.c{color:var(--cyan);border-color:#6B4A5C}
+.input-row{display:flex;align-items:center;margin-top:10px}
+.input-row input{background:transparent;border:none;outline:none;color:var(--text);font-family:inherit;font-size:12.5px;flex:1;caret-color:var(--pink)}
+a{color:var(--pink);text-decoration:none}
+@media (max-width:600px){
+  .wrap{padding:0}
+  .term{min-height:auto;border-radius:0}
+  .body{padding:12px 14px;min-height:auto}
+  .neo{flex-direction:column;gap:10px}
+  .arch-logo{display:none}
+  .info-block{font-size:11px}
+  .ikey{min-width:80px}
+  .out,.cmd,.input-row input,.shdr{font-size:11px}
+  .tag{font-size:10px;padding:1px 4px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="term">
+  <div class="body" id="terminal">
+    <div class="neo">
+      <div class="arch-logo" id="arch-art"></div>
+      <div class="info-block">
+        <div class="info-row"><span class="u">manar</span><span class="at">@</span><span class="h">archlinux</span></div>
+        <div class="sep">─────────────────────</div>
+        <div class="info-row"><span class="ikey">OS</span><span>Arch Linux x86_64</span></div>
+        <div class="info-row"><span class="ikey">Shell</span><span>bash</span></div>
+        <div class="info-row"><span class="ikey">Theme</span><span>Pink Terminal</span></div>
+        <div class="info-row"><span class="ikey">Font</span><span>JetBrains Mono</span></div>
+        <div class="info-row"><span class="ikey">Role</span><span>Nursing Student</span></div>
+        <div class="info-row"><span class="ikey">Degree</span><span>B.Sc Nursing – Year 2</span></div>
+        <div class="info-row"><span class="ikey">Institute</span><span>Higher Institute of Nursing Sciences, Tunis</span></div>
+        <div class="info-row"><span class="ikey">Location</span><span>Tunis, Tunisia</span></div>
+        <div class="colors">
+          <div class="swatch" style="background:#170E14"></div>
+          <div class="swatch" style="background:#FF5C8A"></div>
+          <div class="swatch" style="background:#FFB3D1"></div>
+          <div class="swatch" style="background:#FFC2A8"></div>
+          <div class="swatch" style="background:#FF79B0"></div>
+          <div class="swatch" style="background:#D9A0F0"></div>
+          <div class="swatch" style="background:#FFD6EA"></div>
+          <div class="swatch" style="background:#F6CFE0"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="line">
+      <span class="prompt"><span class="u">manar</span><span class="at">@</span><span class="h">archlinux</span> <span class="dir">~</span> $</span>
+      <span class="cmd">help</span>
+    </div>
+    <div style="padding-left:4px;margin:3px 0 10px">
+      <div class="out dim">commands: <span class="yellow">whoami</span>  <span class="yellow">education</span>  <span class="yellow">skills</span>  <span class="yellow">roles</span>  <span class="yellow">links</span>  <span class="yellow">clear</span></div>
+    </div>
+
+    <div id="history"></div>
+    <div class="input-row">
+      <span class="prompt"><span class="u">manar</span><span class="at">@</span><span class="h">archlinux</span> <span class="dir">~</span> $&nbsp;</span>
+      <input type="text" id="cmd-input" autocomplete="off" spellcheck="false" aria-label="Terminal command">
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+document.getElementById('arch-art').textContent =
+`                   -\`
+                  .o+\`
+                 \`ooo/
+                \`+oooo:
+               \`+oooooo:
+               -+oooooo+:
+             \`/:-:++oooo+:
+            \`/++++/+++++++:
+           \`/++++++++++++++:
+          \`/+++ooooooooooooo/\`
+         ./ooosssso++osssssso+\`
+        .oossssso-\`\`\`/ossssss+\`
+       -osssssso.      :ssssssso.
+      :osssssss/        osssso+++.
+     /ossssssss/        +ssssooo/-
+   \`/ossssso+/:-        -:/+osssso+-
+  \`+sso+:-\`                 \`.-/+oso:
+ \`++:.                           \`-/+/
+ .\`                                 \`/`;
+
+const commands = {
+  whoami: () => `<div class="shdr">about me</div>
+<div class="out">Manar Mefteh — second-year nursing student, caring, curious,</div>
+<div class="out">and always learning. Based in <span class="cyan">Tunisia</span>.</div>
+<div class="out" style="margin-top:4px">Bachelor’s in <span class="blue">Nursing</span> (year 2).</div>
+<div class="out">Future nurse · Patient-first mindset · Team player.</div>`,
+
+  education: () => `<div class="shdr">education</div>
+<div class="out"><span class="green">✓</span> <span class="yellow">Baccalaureate</span></div>
+<div class="out dim">  El Mida Nebl High School</div>
+<div class="out" style="margin-top:5px"><span class="blue">→</span> <span class="yellow">B.Sc Nursing</span> <span class="dim">(year 2, in progress)</span></div>
+<div class="out dim">  Higher Institute of Nursing Sciences of Tunis</div>`,
+
+  skills: () => `<div class="shdr">clinical</div>
+<span class="tag">Patient Care</span><span class="tag">Vital Signs</span><span class="tag">First Aid</span><span class="tag">Hygiene & Asepsis</span><span class="tag">Medication Basics</span>
+<div class="shdr" style="margin-top:8px">knowledge</div>
+<span class="tag b">Anatomy</span><span class="tag b">Physiology</span><span class="tag b">Pharmacology</span><span class="tag b">Nursing Ethics</span>
+<div class="shdr" style="margin-top:8px">soft skills</div>
+<span class="tag p">Empathy</span><span class="tag p">Communication</span><span class="tag p">Teamwork</span><span class="tag p">Stress Management</span>
+<div class="shdr" style="margin-top:8px">spoken</div>
+<span class="tag c">Arabic (native)</span><span class="tag c">French</span><span class="tag c">English</span>`,
+
+  roles: () => `<div class="shdr">experience</div>
+<div class="out"><span class="blue">2025–26</span>  <span class="yellow">Nursing Student</span> — Year 2</div>
+<div class="out dim">          Coursework and clinical practice</div>
+<div class="out" style="margin-top:4px"><span class="blue">2024–25</span>  <span class="yellow">Nursing Student</span> — Year 1</div>
+<div class="out dim">          Foundations of nursing care</div>
+<div class="out" style="margin-top:4px"><span class="blue">add</span>      <span class="yellow">Internships & clubs</span> — edit this list</div>`,
+
+  links: () => `<div class="shdr">links</div>
+<div class="out"><span class="purple">facebook</span> <a href="https://www.facebook.com/capella.pollux" target="_blank" rel="noopener">facebook.com/capella.pollux</a></div>`,
+
+  clear: () => '__clear__',
+  help: () => `<div class="out dim">commands: <span class="yellow">whoami</span>  <span class="yellow">education</span>  <span class="yellow">skills</span>  <span class="yellow">roles</span>  <span class="yellow">links</span>  <span class="yellow">clear</span></div>`,
+};
+
+const history = document.getElementById('history');
+const input = document.getElementById('cmd-input');
+const cmdHist = [];
+let histIdx = -1;
+
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+function addEntry(cmd, output) {
+  if (output === '__clear__') { history.innerHTML = ''; return; }
+  const e = document.createElement('div');
+  e.style.marginBottom = '10px';
+  e.innerHTML = `<div class="line"><span class="prompt"><span class="u">manar</span><span class="at">@</span><span class="h">archlinux</span> <span class="dir">~</span> $</span><span class="cmd">${esc(cmd)}</span></div><div style="padding-left:4px;margin-top:3px">${output}</div>`;
+  history.appendChild(e);
+  e.scrollIntoView({behavior:'smooth'});
+}
+
+input.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    const val = input.value.trim().toLowerCase();
+    if (!val) return;
+    cmdHist.unshift(val);
+    histIdx = -1;
+    const fn = Object.prototype.hasOwnProperty.call(commands, val) ? commands[val] : null;
+    if (fn) addEntry(val, fn());
+    else addEntry(val, `<span class="out red">bash: ${esc(val)}: command not found</span>`);
+    input.value = '';
+  } else if (e.key === 'ArrowUp') {
+    histIdx = Math.min(histIdx + 1, cmdHist.length - 1);
+    input.value = cmdHist[histIdx] || '';
+    e.preventDefault();
+  } else if (e.key === 'ArrowDown') {
+    histIdx = Math.max(histIdx - 1, -1);
+    input.value = histIdx === -1 ? '' : cmdHist[histIdx];
+    e.preventDefault();
+  }
+});
+
+document.getElementById('terminal').addEventListener('click', () => input.focus());
+</script>
+</body>
+</html>
